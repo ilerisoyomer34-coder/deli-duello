@@ -46,7 +46,7 @@ const CH={
   mel:{baston:{n:'Şok bastonu',t:'Ucundan elektrik çıkar.',p:0,dm:19,cd:.47,rng:3.3,kb:6},
    semsiye:{n:'Jilet şemsiye',t:'Çok hızlı, kısa menzilli.',p:500,dm:14,cd:.29,rng:3.1,kb:3},
    gong:{n:'Gong tokmağı',t:'Ağır ama çok uzağa savurur.',p:1200,dm:33,cd:.85,rng:4,kb:18}},
-  skins:{ana:{n:'Mor gece',p:0,a:0x4c1c98,b:0xffc933},seker:{n:'Pembe şeker',p:350,a:0xd93a8c,b:0x7df0ff},buz:{n:'Buz gösterisi',p:600,a:0x1f6fd1,b:0xeaf6ff},gala:{n:'Altın gala',p:1500,a:0x17131f,b:0xffc933}}}};
+  skins:{ana:{n:'Mor gece',p:0,a:0x4e1a80,b:0xffc933},seker:{n:'Pembe şeker',p:350,a:0xd93a8c,b:0x7df0ff},buz:{n:'Buz gösterisi',p:600,a:0x1f6fd1,b:0xeaf6ff},gala:{n:'Altın gala',p:1500,a:0x17131f,b:0xffc933}}}};
 const UP={hp:{n:'Can',t:'Her seviye +15 can'},dmg:{n:'Hasar',t:'Her seviye +%5 hasar'},spd:{n:'Hız',t:'Her seviye +%3 hız'},cd:{n:'Enerji',t:'Yetenekler %5 daha çabuk dolar'}};
 const upCost=l=>150*(l+1);
 const AR=[
