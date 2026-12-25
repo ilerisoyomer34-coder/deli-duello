@@ -1,3 +1,5 @@
+<img src="logo/logo.png" alt="Deli Düello" width="320">
+
 # Deli Düello
 
 Tarayıcıda çalışan 3D düello oyunu: **Çelik Kafa** (kırmızı) ile **Psikopat Sirkçi** (mor).

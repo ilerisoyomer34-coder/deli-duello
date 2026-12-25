@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Deli Düello</title>
+<link rel="icon" type="image/png" href="assets/ikon.png">
+<link rel="apple-touch-icon" href="assets/ikon.png">
 <meta name="claude:search" content="Deli Düello, tarayıcıda oynanan 3D bire bir düello oyunu. Kırmızı köşede zırhlı Çelik Kafa, mor köşede yüzü boyalı sihirbaz Psikopat Sirkçi var. Gerçekçi üç arena, taraftarlar, kumaş ve yığılma fiziği, bota karşı mod, oda koduyla arkadaşla oynama, para kazanıp mağazadan silah, güçlendirme ve kostüm alma. Telefon ve bilgisayarda çalışır.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
@@ -65,7 +67,7 @@ a{color:var(--gold)}
 
 <section id="home" class="scr">
   <div class="top"><span class="coin" data-coin>0</span><span style="display:flex;gap:8px"><button class="ic" id="crb" aria-label="Emeği geçenler"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.2v.1"/></svg></button><button id="mute" aria-label="Sesi aç veya kapat"></button></span></div>
-  <h1 class="logo">Deli Düello</h1>
+  <h1 class="logo"><img src="assets/logo.webp" width="668" height="900" alt="Deli Düello"></h1>
   <div class="halves">
     <button class="half" data-pick="celik"><b>Çelik Kafa</b><span>Elinde Kor Tüfeği, belinde altıpatları, göğsü mermi dolu.</span><em>Kırmızıyı seç</em></button>
     <button class="half" data-pick="sirk"><b>Psikopat Sirkçi</b><span>Işınlanır, elektrik atar, ikizini çıkarıp kandırır.</span><em>Moru seç</em></button>
@@ -206,7 +208,7 @@ input[type=range]{width:100%;height:34px;accent-color:var(--gold)}
   <div class="ov" id="end" hidden><div class="card"><h2 id="et"></h2><p id="es" style="font-weight:600"></p><div><span class="coin" id="ec"></span></div>
     <button class="btn gold" id="again">Tekrar oyna</button><button class="btn" id="eshop">Mağaza</button><button class="btn ghost" id="emenu">Ana menü</button></div></div>
 </section>
-<section id="load" class="scr" style="place-content:center;text-align:center;background:var(--dark)"><h1 style="font-size:60px">Deli Düello</h1><div id="lbar" style="width:min(320px,76vw);height:10px;background:#fff2;margin:18px auto 10px;border-radius:5px;overflow:hidden"><i style="display:block;height:100%;width:0;background:linear-gradient(90deg,#d3202b,#6420c9)"></i></div><p id="lmsg">Modeller iniyor…</p></section>
+<section id="load" class="scr" style="place-content:center;text-align:center;background:var(--dark)"><h1 class="ylogo"><img src="assets/logo.webp" width="668" height="900" alt="Deli Düello"></h1><div id="lbar" style="width:min(320px,76vw);height:10px;background:#fff2;margin:18px auto 10px;border-radius:5px;overflow:hidden"><i style="display:block;height:100%;width:0;background:linear-gradient(90deg,#d3202b,#6420c9)"></i></div><p id="lmsg">Modeller iniyor…</p></section>
 <style>
 /* ===== profesyonel arayüz katmanı ===== */
 h1,h2,h3{font-weight:700;letter-spacing:.02em}
@@ -247,9 +249,10 @@ h1,h2,h3{font-weight:700;letter-spacing:.02em}
 #hud:has(#lb.on) .bars,#hud:has(#lb.on) #acts,#hud:has(#lb.on) #pz,#hud:has(#lb.on) #touch{opacity:0}#hud .bars,#acts,#touch{transition:opacity .3s}
 #lt{position:absolute;left:7vw;bottom:18vh;opacity:0;padding-left:18px;border-left:4px solid var(--c)}#lt.r{left:auto;right:7vw;text-align:right;border-left:0;border-right:4px solid var(--c);padding:0 18px 0 0}#lt b{display:block;font:700 clamp(34px,6vw,76px)/1 var(--disp);text-transform:uppercase;letter-spacing:.03em;text-shadow:0 2px 30px #000}#lt span{font-weight:500;font-size:18px;color:#e6dfd8;text-shadow:0 1px 8px #000}#lt.on{animation:ltin 1.4s cubic-bezier(.1,.8,.2,1) both}@keyframes ltin{0%{opacity:0;transform:translateX(-46px)}18%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateX(18px)}}
 .ov{background:#07060acc;backdrop-filter:blur(8px)}.card h2{font-weight:700;text-transform:uppercase;letter-spacing:.08em;text-shadow:0 2px 40px #000}
-#load h1{font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:44px!important}#lbar{height:3px!important;border-radius:0!important}
+.logo img,.ylogo img{display:block;width:auto;filter:drop-shadow(0 8px 26px #000a)}#home .logo img{height:min(46vh,24vw,380px)}.ylogo img{height:min(52vh,420px);margin:0 auto}#load h1{font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:44px!important}#lbar{height:3px!important;border-radius:0!important}
 @media(max-width:560px){.hp b{font-size:14px}#tm{font-size:26px;min-width:42px}#hud .bars{padding:12px 62px 0 10px;gap:10px}#home .logo{top:74px;font-size:28px}#lt{bottom:20vh}}
 @media(max-height:480px){.ab{width:56px;height:56px}#acts{bottom:14px}}
+@media(orientation:portrait){#home .logo{left:12px;top:64px;transform:none}#home .logo img{height:clamp(64px,calc(50vh - 246px),300px)}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
