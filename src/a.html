@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Deli Düello</title>
+<meta name="claude:search" content="Deli Düello, tarayıcıda oynanan 3D bire bir düello oyunu. Kırmızı köşede zırhlı Çelik Kafa, mor köşede yüzü boyalı sihirbaz Psikopat Sirkçi var. Gerçekçi üç arena, taraftarlar, kumaş ve yığılma fiziği, bota karşı mod, oda koduyla arkadaşla oynama, para kazanıp mağazadan silah, güçlendirme ve kostüm alma. Telefon ve bilgisayarda çalışır.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--red:#d3202b;--red2:#8e0f1c;--mor:#6420c9;--mor2:#3a0c86;--ink:#fff;--gold:#ffc933;--dark:#0b090d;--disp:"Saira Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--dark);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.05}
+[hidden]{display:none!important}
+#bg,#cv,.scr,#hud{position:fixed;inset:0}
+#cv{width:100%;height:100%;display:block;pointer-events:none}
+.scr{display:flex;flex-direction:column}
+.btn{min-height:52px;padding:10px 22px;border-radius:6px;letter-spacing:.02em;font:400 20px/1.1 var(--disp);background:#f1ece4;color:#1b1020;box-shadow:0 5px 0 #0005;text-align:center}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #0005}
+.btn.gold{background:linear-gradient(#ffd45a,#d99a1a)}.btn.ghost{background:#0005;color:#fff;box-shadow:none}
+.btn:disabled{opacity:.45;cursor:default}
+.coin{display:inline-flex;align-items:center;gap:8px;font:400 20px/1 var(--disp);background:#0006;border-radius:99px;padding:10px 16px 10px 10px}
+.coin::before{content:"";width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff3b8 0 18%,#ffc933 20% 62%,#c98500 64%)}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;position:relative;z-index:3}
+.top h2{font-size:26px;margin-right:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:var(--gold)}
+</style>
+</head>
+<body>
+<style>
+/* arka plan: kırmızı / mor yarılar */
+#bg{background:var(--dark)}
+#bg i{position:absolute;inset:0;transition:clip-path .45s cubic-bezier(.2,.9,.2,1)}
+#bg i::before{content:"";position:absolute;inset:-60%;filter:blur(6px);background:repeating-conic-gradient(#ffffff09 0 7deg,#0000 7deg 14deg);animation:spin 90s linear infinite}
+#bg i::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#0000 30%,#0007 100%)}
+@keyframes spin{to{transform:rotate(1turn)}}
+#bg .r{background:radial-gradient(ellipse at 50% 45%,#8e1118 0,#3d0509 55%,#120204 100%);clip-path:polygon(0 0,54% 0,46% 100%,0 100%)}
+#bg .m{background:radial-gradient(ellipse at 50% 45%,#4b1899 0,#1d0745 55%,#080213 100%);clip-path:polygon(54% 0,100% 0,100% 100%,46% 100%)}
+#bg.celik .r,#bg.sirk .m{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+#bg.celik .m{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}
+#bg.sirk .r{clip-path:polygon(0 0,0 0,0 100%,0 100%)}
+@media(orientation:portrait){#bg .r{clip-path:polygon(0 0,100% 0,100% 47%,0 53%)}#bg .m{clip-path:polygon(0 53%,100% 47%,100% 100%,0 100%)}
+#bg.celik .m{clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}#bg.sirk .r{clip-path:polygon(0 0,100% 0,100% 0,0 0)}}
+/* giriş */
+#home .halves{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+#home .half{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;padding:0 14px 26px;text-align:center}
+#home .half b{font:400 clamp(30px,5.2vw,64px)/.95 var(--disp);text-shadow:0 4px 0 #0006}
+#home .half span{font-weight:600;font-size:15px;max-width:26em;text-shadow:0 1px 3px #000a}
+#home .half em{font:400 20px/1 var(--disp);background:#f1ece4;color:#1b1020;border-radius:6px;padding:13px 26px;box-shadow:0 5px 0 #0005}
+#home .half:hover em{background:var(--gold)}
+#home .logo{position:absolute;z-index:2;left:50%;top:10px;transform:translateX(-50%);font-size:clamp(30px,5vw,58px);text-align:center;text-shadow:0 5px 0 #0007;pointer-events:none;white-space:nowrap}
+#home .top{justify-content:space-between}
+#mute,.ic{width:46px;height:46px;border-radius:50%;background:#0006;display:grid;place-items:center;flex:none}
+.ic svg,#mute svg{width:24px;height:24px}
+@media(orientation:portrait){#home .halves{grid-template:1fr 1fr/1fr}#home .half{padding:0 14px 18px;align-items:flex-start;text-align:left}
+#home .half:last-child{padding-bottom:30px;align-items:flex-end;text-align:right}#home .half span{max-width:13em}#home .logo{top:64px;font-size:40px}}
+@media(max-height:480px){#home .half{padding-bottom:12px;gap:5px}#home .half span{display:none}#home .half em{padding:10px 20px;font-size:18px}}
+</style>
+<div id="bg"><i class="r"></i><i class="m"></i></div>
+<canvas id="cv"></canvas>
+
+<section id="home" class="scr">
+  <div class="top"><span class="coin" data-coin>0</span><span style="display:flex;gap:8px"><button class="ic" id="crb" aria-label="Emeği geçenler"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.2v.1"/></svg></button><button id="mute" aria-label="Sesi aç veya kapat"></button></span></div>
+  <h1 class="logo">Deli Düello</h1>
+  <div class="halves">
+    <button class="half" data-pick="celik"><b>Çelik Kafa</b><span>Elinde Kor Tüfeği, belinde altıpatları, göğsü mermi dolu.</span><em>Kırmızıyı seç</em></button>
+    <button class="half" data-pick="sirk"><b>Psikopat Sirkçi</b><span>Işınlanır, elektrik atar, ikizini çıkarıp kandırır.</span><em>Moru seç</em></button>
+  </div>
+</section>
+
+<style>
+.pane{position:absolute;right:0;top:0;bottom:0;width:min(560px,56vw);padding:70px 18px 18px;overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:14px;justify-content:safe center}
+.box{background:#0008;border-radius:8px;border:1px solid #fff2;padding:14px}
+.box h3{font-size:19px;margin-bottom:10px}
+.arenas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.arenas button{border-radius:8px;height:96px;background-color:#222!important;display:flex;align-items:flex-end;padding:7px 9px;font-weight:800;font-size:14px;line-height:1.1;text-align:left;text-shadow:0 1px 4px #000;border:3px solid #0000}
+.arenas button[aria-pressed=true]{border-color:#fff}
+.arenas button:disabled{cursor:default}
+.seg{display:flex;gap:6px}.seg button{flex:1;min-height:44px;border-radius:10px;background:#fff2;font-weight:800;font-size:15px}
+.seg button[aria-pressed=true]{background:#fff;color:#1b1020}
+.row{display:flex;gap:10px}.row>*{flex:1}
+#anote{font-size:14px;margin-top:8px;min-height:1.4em}
+.moves{display:grid;gap:7px;font-size:14px}.moves div{display:grid;grid-template-columns:34px 1fr;gap:9px;align-items:center}.moves svg{width:30px;height:30px}
+@media(orientation:portrait){.pane{width:100%;top:38%;padding:0 14px 16px;justify-content:flex-start;gap:10px}.pane .ybox{display:none}.arenas button{height:72px}}
+@media(max-height:480px){.pane{padding-top:62px;justify-content:flex-start;gap:10px}.arenas button{height:64px}}
+</style>
+<section id="lobby" class="scr" hidden>
+  <div class="top"><button class="ic" data-go="home" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="lname"></h2><span class="coin" data-coin>0</span></div>
+  <div class="pane">
+    <div class="box ybox"><h3>Yetenekler</h3><div class="moves" id="moves"></div></div>
+    <div class="box"><h3>Arena</h3><div class="arenas" data-arenas></div><p id="anote"></p></div>
+    <div class="box"><h3>Botun zorluğu</h3><div class="seg" id="diff"><button data-d="0">Kolay</button><button data-d="1">Orta</button><button data-d="2">Zor</button></div></div>
+    <button class="btn gold" id="goBot">Botla düello</button>
+    <div class="row"><button class="btn" id="goNet">Arkadaşla oyna</button><button class="btn" data-go="shop">Mağaza</button></div>
+  </div>
+</section>
+
+<style>
+#shop,#net{background:#140c1af0}
+.body{flex:1;overflow-y:auto;touch-action:pan-y;padding:4px 16px 28px;width:100%;max-width:1080px;margin:0 auto}
+#shop .seg{max-width:460px;margin-bottom:16px}
+#shop .seg button{min-height:48px;font:400 18px/1 var(--disp)}
+#shop .seg [data-k=celik][aria-pressed=true]{background:var(--red);color:#fff}
+#shop .seg [data-k=sirk][aria-pressed=true]{background:var(--mor);color:#fff}
+#shop h3{font-size:22px;margin:18px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.item{background:#1c1620;border:1px solid #fff2;border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:7px}
+.item b{font:400 19px/1.1 var(--disp)}.item p{font-size:14px;color:#e2d6ea;flex:1}
+.item .btn{font-size:17px;min-height:46px;padding:8px 12px;box-shadow:none}
+.item.on{background:var(--c)}.item.on p{color:#fff}
+.item .sw{height:40px;border-radius:10px}
+.pips{display:flex;gap:4px}.pips i{height:9px;flex:1;border-radius:4px;background:#fff3}.pips i.f{background:var(--gold)}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.item{padding:11px}.item b{font-size:17px}.item p{font-size:13px}.item .btn{font-size:15px}}
+</style>
+<section id="shop" class="scr" hidden>
+  <div class="top"><button class="ic" data-go="lobby" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Mağaza</h2><span class="coin" data-coin>0</span></div>
+  <div class="body"><div class="seg" id="shopk"><button data-k="celik">Çelik Kafa</button><button data-k="sirk">Psikopat Sirkçi</button></div><div id="shopb"></div></div>
+</section>
+
+<style>
+#net .body{max-width:760px;display:flex;flex-direction:column;gap:14px}
+#code{font:400 clamp(48px,14vw,92px)/1 var(--disp);letter-spacing:.1em;color:var(--gold);user-select:text;-webkit-user-select:text}
+#jcode{width:100%;height:60px;border-radius:14px;border:3px solid #fff5;background:#0007;font:400 32px/1 var(--disp);letter-spacing:.2em;text-align:center;text-transform:uppercase}
+#net form{display:flex;gap:10px;margin:0}#net form .btn{flex:none}
+#nmsg{min-height:1.4em;font-weight:600;color:#ffe9a8}
+.seats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seat{border-radius:16px;padding:16px;background:#2a1c33;min-height:120px;display:flex;flex-direction:column;gap:6px}
+.seat.celik{background:var(--red)}.seat.sirk{background:var(--mor)}
+.seat b{font:400 24px/1.05 var(--disp)}.seat span{font-size:15px;font-weight:600}
+</style>
+<section id="net" class="scr" hidden>
+  <div class="top"><button class="ic" id="netback" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Arkadaşla oyna</h2><claude-share></claude-share></div>
+  <div class="body">
+    <p id="nmsg" role="status"></p>
+    <div id="nstart" style="display:grid;gap:14px">
+      <div class="box"><h3>Oda kur</h3><p style="margin-bottom:12px">Sana 4 harfli bir kod çıkar. Kodu arkadaşına söyle.</p><button class="btn gold" id="mk">Oda kur</button></div>
+      <div class="box"><h3>Odaya katıl</h3><form id="jf"><input id="jcode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KOD" aria-label="Oda kodu"><button class="btn">Katıl</button></form></div>
+    </div>
+    <div id="nroom" style="display:grid;gap:14px" hidden>
+      <div style="text-align:center"><p>Oda kodu</p><div id="code"></div><button class="btn ghost" id="cp">Kodu kopyala</button></div>
+      <div class="seats"><div class="seat" id="s0"><span>Sen</span><b></b><span class="st"></span></div><div class="seat" id="s1"><span>Rakip</span><b></b><span class="st"></span></div></div>
+      <div class="seg" id="nk"><button data-k="celik">Çelik Kafa</button><button data-k="sirk">Psikopat Sirkçi</button></div>
+      <div class="box"><h3 id="nah">Arena</h3><div class="arenas" data-arenas></div></div>
+      <button class="btn gold" id="nready"></button>
+    </div>
+  </div>
+</section>
+
+<style>
+#hud{pointer-events:none;overflow:hidden}
+#hud .bars{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:start;padding:10px 64px 0 14px;max-width:1100px;margin:0 auto}
+.hp{position:relative}.hp b{display:block;font:400 17px/1.2 var(--disp);text-shadow:0 2px 3px #000}
+.hp .tr{height:20px;background:#000a;border-radius:7px;overflow:hidden;position:relative;border:2px solid #000a}
+.hp .tr i{position:absolute;inset:0;transform-origin:left;background:#fff}.hp .tr i+i{background:var(--c)}
+.hp .pp{display:flex;gap:5px;margin-top:5px}.hp .pp i{width:13px;height:13px;border-radius:50%;background:#0009;border:2px solid #fff9}.hp .pp i.f{background:var(--gold);border-color:var(--gold)}
+.hp.f{text-align:right}.hp.f .tr i{transform-origin:right}.hp.f .pp{justify-content:flex-end}
+#tm{font:400 34px/1 var(--disp);text-shadow:0 3px 4px #000;min-width:52px;text-align:center;padding-top:8px}
+#pz{pointer-events:auto;position:absolute;right:10px;top:10px}
+#cross{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #0008,inset 0 0 0 1px #0008;opacity:.9}
+#cross::after{content:"";position:absolute;inset:8px;background:#fff;border-radius:50%}
+#cross.on{border-color:#ff4a4a}#cross.hit{transform:scale(1.35)}
+#ban{position:absolute;left:0;right:0;top:24%;text-align:center;font:400 clamp(44px,10vw,104px)/1 var(--disp);text-shadow:0 6px 0 #0008;opacity:0;transform:scale(.6);transition:opacity .15s,transform .25s cubic-bezier(.2,1.8,.4,1)}
+#ban.on{opacity:1;transform:none}
+#ban small{display:block;font:600 18px/1.4 Barlow,sans-serif;text-shadow:0 2px 4px #000;margin-top:8px}
+#hurt{position:absolute;inset:0;background:radial-gradient(ellipse at center,#0000 45%,#e0001a99);opacity:0}
+.dn{position:absolute;left:0;top:0;font:400 26px/1 var(--disp);text-shadow:0 2px 0 #000,0 0 6px #000;color:#fff}
+#acts{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:10px;align-items:flex-end}
+.ab{--p:0;position:relative;width:62px;height:62px;border-radius:16px;background:#000a;display:grid;place-items:center;overflow:hidden;color:#fff}
+.ab svg{width:38px;height:38px}
+.ab::before{content:"";position:absolute;inset:0;background:conic-gradient(#000b calc(var(--p)*1turn),#0000 0)}
+.ab u{position:absolute;right:5px;bottom:3px;font:800 13px/1 Barlow,sans-serif;text-decoration:none}
+.ab.rdy{background:var(--c)}.ab.ult.rdy{background:var(--gold);color:#1b1020}
+#ammo{font:400 30px/1 var(--disp);text-shadow:0 2px 4px #000;min-width:96px;text-align:center;padding-bottom:16px}#ammo small{font-size:17px}
+#touch{position:absolute;inset:0;pointer-events:auto}
+#stick{position:absolute;width:128px;height:128px;border-radius:50%;background:#fff2;border:3px solid #fff6;left:26px;bottom:30px}
+#stick i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fffc}
+#touch button{position:absolute;display:grid;place-items:center;border-radius:50%;background:#000a;color:#fff;border:3px solid #fff8;overflow:hidden;touch-action:none}
+#touch button svg{width:56%;height:56%}
+#touch button::before{content:"";position:absolute;inset:0;background:conic-gradient(#000c calc(var(--p,0)*1turn),#0000 0)}
+#touch .rdy{background:var(--c)}#touch .ult.rdy{background:var(--gold);color:#1b1020}
+#touch button.dn1{filter:brightness(1.5)}
+body.tch #acts .ab{display:none}body.tch #acts{bottom:8px}body.tch #ammo{padding-bottom:4px}
+.ov{position:absolute;inset:0;background:#0d0711cc;pointer-events:auto;display:grid;place-items:center;padding:16px;overflow-y:auto}
+.card{width:min(440px,100%);display:grid;gap:12px;text-align:center}
+.card h2{font-size:clamp(44px,10vw,72px);text-shadow:0 5px 0 #0008}
+.card label{display:grid;gap:6px;text-align:left;font-weight:600}
+input[type=range]{width:100%;height:34px;accent-color:var(--gold)}
+#lagm{position:absolute;left:50%;top:92px;transform:translateX(-50%);background:#000b;border-radius:10px;padding:8px 14px;font-weight:600}
+@media(max-width:560px){#hud .bars{padding:8px 60px 0 10px;gap:8px}.hp b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tm{font-size:27px;min-width:40px}}
+</style>
+<section id="cred" class="scr" hidden style="background:#0b090df2;z-index:9"><div class="top"><h2>Emeği geçenler</h2><button class="btn ghost" id="crx">Kapat</button></div><div class="body"><p>Oyundaki 3D modeller Sketchfab sanatçılarına ait ve <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> lisansıyla kullanıldı. Modeller küçültüldü, renkleri değiştirildi, üstlerine yeni parçalar eklendi.</p><ul style="line-height:2;padding-left:20px"><li><a href="https://sketchfab.com/3d-models/armored-king-e3978fb660cf47278485d44eeba488ef">Armored King</a>, Calviking073</li><li><a href="https://sketchfab.com/3d-models/none-cd71038373d5427099a7970f1a1af2df">Man In Coat</a>, Saitam</li><li><a href="https://sketchfab.com/3d-models/none-4fdf3ad3c88d4bb58ea7aabb9bfcffae">Top Hat</a>, Robin Butler</li><li><a href="https://sketchfab.com/3d-models/none-3def6e3980e64dfa832f298004ce1b94">GameReady: Colt Python Revolver</a>, HYQQM</li><li><a href="https://sketchfab.com/3d-models/none-31b78afb6f544b0386d02be2d7aad5d8">Ammo Set</a>, Guy in a Poncho</li><li><a href="https://sketchfab.com/3d-models/parking-garage-free-download-5310b7d77b70427d936ec4253fff679c">Parking garage</a>, Idmenthal</li><li><a href="https://sketchfab.com/3d-models/none-0aea48c99ae24d78b7814d9dfbd94fe6">PBR Sci-Fi Modular Flooring</a>, JamesDawson</li><li><a href="https://sketchfab.com/3d-models/none-1ac694729ad04977ba93dafa66914aff">Space Colony Modular Kit Bash</a>, Rakshaan</li><li><a href="https://sketchfab.com/3d-models/none-c1c2391478a34ba9a4c5f254c662fb30">Previz-Lowpoly Colosseum</a>, Neberkenezer</li></ul></div></section>
+<section id="hud" hidden>
+  <div id="hurt"></div>
+  <div id="touch" hidden><div id="stick"><i></i></div></div>
+  <div class="bars"><div class="hp" id="h0"><b></b><div class="tr"><i></i><i></i></div><div class="pp"><i></i><i></i></div></div><div id="tm">90</div><div class="hp f" id="h1"><b></b><div class="tr"><i></i><i></i></div><div class="pp"><i></i><i></i></div></div></div>
+  <button id="pz" class="ic" aria-label="Duraklat"><svg viewBox="0 0 24 24" fill="#fff"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg></button>
+  <div id="lb"><i></i><i></i></div><div id="lt"><b></b><span></span></div><div id="cross"><i></i><i></i><i></i><i></i><s></s></div><div id="nums"></div><div id="ban"></div><p id="lagm" hidden>Rakibin bağlantısı bekleniyor</p>
+  <div id="acts"></div>
+  <div class="ov" id="pause" hidden><div class="card"><h2>Mola</h2><p id="keys"></p>
+    <label>Bakış hızı<input type="range" id="sens" min="0.3" max="2.5" step="0.1"></label>
+    <button class="btn gold" id="resume">Devam et</button><button class="btn" id="quit">Maçtan çık</button></div></div>
+  <div class="ov" id="end" hidden><div class="card"><h2 id="et"></h2><p id="es" style="font-weight:600"></p><div><span class="coin" id="ec"></span></div>
+    <button class="btn gold" id="again">Tekrar oyna</button><button class="btn" id="eshop">Mağaza</button><button class="btn ghost" id="emenu">Ana menü</button></div></div>
+</section>
+<section id="load" class="scr" style="place-content:center;text-align:center;background:var(--dark)"><h1 style="font-size:60px">Deli Düello</h1><div id="lbar" style="width:min(320px,76vw);height:10px;background:#fff2;margin:18px auto 10px;border-radius:5px;overflow:hidden"><i style="display:block;height:100%;width:0;background:linear-gradient(90deg,#d3202b,#6420c9)"></i></div><p id="lmsg">Modeller iniyor…</p></section>
+<style>
+/* ===== profesyonel arayüz katmanı ===== */
+h1,h2,h3{font-weight:700;letter-spacing:.02em}
+#home .logo{font-weight:700;text-transform:uppercase;letter-spacing:.16em;text-shadow:0 2px 24px #000c;font-size:clamp(26px,3.6vw,46px);top:16px}
+#home .half b{font-weight:700;text-transform:uppercase;letter-spacing:.03em;text-shadow:0 2px 26px #000d;font-size:clamp(30px,4.6vw,58px)}
+#home .half span{font-weight:500;color:#e9e2dc}
+#home .half em,.btn{font-weight:600;font-size:18px;letter-spacing:.05em;border-radius:3px;box-shadow:none;background:#ece7df;color:#120f14}
+#home .half em{min-width:190px;padding:14px 26px}
+.btn{min-height:50px}.btn:active{transform:none;filter:brightness(.85);box-shadow:none}
+.btn.gold{background:linear-gradient(180deg,#f0c04c,#c98f1c);color:#1a1204}.btn.ghost{background:#ffffff14;border:1px solid #fff3}
+.coin{font-weight:600;font-size:18px;border-radius:3px;background:#0009;border:1px solid #fff2}.coin::before{width:16px;height:16px}
+.ic,#mute{border-radius:3px;background:#0009;border:1px solid #fff2}
+.top h2{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:24px}
+.box{border-radius:3px;background:#0a080ccc;border-color:#ffffff1f}.box h3,#shop h3{font-weight:600;font-size:17px;color:#d9cfc6;letter-spacing:.04em}
+.arenas button{border-radius:3px;font-weight:600;border-width:2px}.seg button{border-radius:3px;font-weight:600!important;font-size:16px!important}
+.item{border-radius:3px;background:#141017}.item b{font-weight:600}.item.on{background:linear-gradient(180deg,var(--c),#0008)}.pips i{border-radius:0;height:5px}
+#hud .bars{max-width:1240px;gap:18px;padding-top:14px}
+.hp b{font-weight:600;font-size:16px;letter-spacing:.05em;text-transform:uppercase;text-shadow:0 1px 6px #000}
+.hp .tr{height:12px;border:0;border-radius:0;background:#0b090dbf;transform:skewX(-24deg);box-shadow:0 0 0 1px #ffffff2e,0 4px 18px #0008;margin:3px 5px 0}.hp.f .tr{transform:skewX(24deg)}
+.hp .tr i+i{background:linear-gradient(180deg,#fff5 0,#fff0 45%),var(--c);filter:saturate(1.15) brightness(1.25)}
+.hp .tr::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 calc(10% - 2px),#000a calc(10% - 2px) 10%)}
+.hp .pp{margin:7px 8px 0}.hp .pp i{width:22px;height:4px;border:0;border-radius:0;background:#fff3;transform:skewX(-24deg)}.hp .pp i.f{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+#tm{font-weight:600;font-size:32px;padding-top:4px;min-width:58px;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px #000}
+#cross{--s:5px;width:0;height:0;margin:0;border:0;border-radius:0;box-shadow:none;opacity:1}#cross::after{inset:-1.5px;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 3px #000}
+#cross i{position:absolute;background:#fff;box-shadow:0 0 3px #000a}#cross i:nth-child(1),#cross i:nth-child(2){width:2px;height:9px;left:-1px}#cross i:nth-child(1){bottom:var(--s)}#cross i:nth-child(2){top:var(--s)}#cross i:nth-child(3),#cross i:nth-child(4){height:2px;width:9px;top:-1px}#cross i:nth-child(3){right:var(--s)}#cross i:nth-child(4){left:var(--s)}
+#cross.on i,#cross.on::after{background:#ff5048}#cross.hit{transform:none}
+#cross s{position:absolute;inset:-13px;width:26px;height:26px;opacity:0;transition:opacity .12s;background:linear-gradient(45deg,#0000 47%,#fff 47% 53%,#0000 53%),linear-gradient(-45deg,#0000 47%,#fff 47% 53%,#0000 53%);-webkit-mask:radial-gradient(circle,#0000 5px,#000 5.5px);mask:radial-gradient(circle,#0000 5px,#000 5.5px)}#cross.hit s{opacity:1;transition:none}
+#ban{font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(34px,6.4vw,84px);text-shadow:0 2px 40px #000,0 0 2px #000;transform:scale(1.12);transition:opacity .25s,transform .5s cubic-bezier(.1,.8,.2,1)}#ban small{font-weight:500;letter-spacing:0;text-transform:none;font-size:17px}
+.dn{font-weight:700;font-size:21px;text-shadow:0 1px 5px #000,0 0 2px #000}
+.ab{width:56px;height:56px;border-radius:50%;background:#0b090dc4;box-shadow:inset 0 0 0 2px #ffffff2b;color:#9a94a0;overflow:visible}.ab svg{width:28px;height:28px}.ab::before{inset:-3px;border-radius:50%;background:conic-gradient(#0000 calc(var(--p)*1turn),var(--c) 0);-webkit-mask:radial-gradient(circle,#0000 28px,#000 28.6px);mask:radial-gradient(circle,#0000 28px,#000 28.6px)}
+.ab.rdy{background:#0b090dc4;color:#fff;box-shadow:inset 0 0 0 2px #fff6}.ab.ult::before{background:conic-gradient(#fff2 calc(var(--p)*1turn),var(--gold) 0)}.ab.ult.rdy{background:#0b090dc4;color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold),0 0 22px #ffc93388}
+.ab u{right:50%;bottom:-9px;transform:translateX(50%);font-weight:600;background:#0b090d;border:1px solid #fff4;border-radius:2px;padding:2px 6px;color:#fff}
+#acts{gap:16px;bottom:24px}#ammo{font-weight:600;font-size:38px;padding-bottom:8px;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px #000}#ammo small{color:#cfc8d2;font-size:18px}
+#hurt{background:radial-gradient(ellipse at center,#0000 52%,#7a0010b0)}
+#touch button{border:0;background:#0b090da8;box-shadow:inset 0 0 0 2px #ffffff3d;color:#c9c3cd;overflow:visible}#touch button svg{width:46%;height:46%}#touch button::before{inset:-3px;border-radius:50%;background:conic-gradient(#0000 calc(var(--p,0)*1turn),var(--c) 0);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 4px),#000 calc(100% - 3.4px));mask:radial-gradient(farthest-side,#0000 calc(100% - 4px),#000 calc(100% - 3.4px))}#touch .rdy{background:#0b090da8;color:#fff}#touch .fire{color:#fff;box-shadow:inset 0 0 0 2px #fff8}#touch .ult.rdy{background:#0b090dc0;color:var(--gold);box-shadow:0 0 22px #ffc93388}
+#stick{background:#0b090d59;border:2px solid #ffffff40}#stick i{background:#fffb;width:50px;height:50px;margin:-25px}
+#lb i{position:absolute;left:0;right:0;height:0;background:#000;transition:height .45s cubic-bezier(.2,.8,.2,1)}#lb i:first-child{top:0}#lb i:last-child{bottom:0}#lb.on i{height:11vh}
+#hud:has(#lb.on) .bars,#hud:has(#lb.on) #acts,#hud:has(#lb.on) #pz,#hud:has(#lb.on) #touch{opacity:0}#hud .bars,#acts,#touch{transition:opacity .3s}
+#lt{position:absolute;left:7vw;bottom:18vh;opacity:0;padding-left:18px;border-left:4px solid var(--c)}#lt.r{left:auto;right:7vw;text-align:right;border-left:0;border-right:4px solid var(--c);padding:0 18px 0 0}#lt b{display:block;font:700 clamp(34px,6vw,76px)/1 var(--disp);text-transform:uppercase;letter-spacing:.03em;text-shadow:0 2px 30px #000}#lt span{font-weight:500;font-size:18px;color:#e6dfd8;text-shadow:0 1px 8px #000}#lt.on{animation:ltin 1.4s cubic-bezier(.1,.8,.2,1) both}@keyframes ltin{0%{opacity:0;transform:translateX(-46px)}18%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateX(18px)}}
+.ov{background:#07060acc;backdrop-filter:blur(8px)}.card h2{font-weight:700;text-transform:uppercase;letter-spacing:.08em;text-shadow:0 2px 40px #000}
+#load h1{font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:44px!important}#lbar{height:3px!important;border-radius:0!important}
+@media(max-width:560px){.hp b{font-size:14px}#tm{font-size:26px;min-width:42px}#hud .bars{padding:12px 62px 0 10px;gap:10px}#home .logo{top:74px;font-size:28px}#lt{bottom:20vh}}
+@media(max-height:480px){.ab{width:56px;height:56px}#acts{bottom:14px}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
