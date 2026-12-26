@@ -1,3 +1,4 @@
+let tch=matchMedia('(pointer:coarse)').matches;const LOW=tch;
 /* ===== 3D YARDIMCILAR ===== */
 const TH=THREE,cache={};
 const mat=(c,o={})=>new TH.MeshStandardMaterial({color:c,roughness:.65,metalness:.05,...o});

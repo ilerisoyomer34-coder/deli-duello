@@ -1,12 +1,11 @@
 /* ===== OYUN ===== */
-let tch=matchMedia('(pointer:coarse)').matches;const LOW=tch;
 /* Kalite: 0 hızlı, 1 dengeli, 2 yüksek. S.q seçilmemişse cihaza göre başlar, kare hızı düşerse kendisi iner */
 let Q=1,RS=1;const DQ={value:0};
 const renderer=new TH.WebGLRenderer({canvas:$('#cv'),antialias:false,alpha:true,powerPreference:'high-performance'});
 renderer.outputEncoding=TH.sRGBEncoding;renderer.toneMapping=TH.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.shadowMap.enabled=true;renderer.shadowMap.type=TH.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.setClearColor(0,0);
 let PR=1;
-function setQ(q){Q=q;DQ.value=q>1?1:0;POST.on=q>0;renderer.shadowMap.enabled=true;if(G.sc)qLights()}
-function qLights(){const L=[...G.A.g.children.filter(o=>o.isPointLight),...G.fx.li.map(e=>e.l)],na=[0,2,9][Q],nf=[0,1,2][Q];let a=0,f=0;for(const l of L){const fx=l.parent!==G.A.g;l.visible=fx?f++<nf:a++<na}G.A.g.children.forEach(o=>{if(o.isHemisphereLight){o.i0=o.i0||o.intensity;o.intensity=o.i0*[1.5,1.2,1][Q]}if(o.isDirectionalLight){const m=[1024,1024,2048][Q],h=o.shadow;if(h.mapSize.x!==m){h.mapSize.set(m,m);if(h.map){h.map.dispose();h.map=null}}}});G.sc.traverse(o=>{if(o.material)o.material.needsUpdate=true})}
+function setQ(q){Q=q;DQ.value=q>1?1:0;POST.on=!S.np||q>0;LMU.on.value=POST.on&&q>0?1:0;renderer.shadowMap.enabled=true;if(G.sc)qLights()}
+function qLights(){const L=[...G.A.g.children.filter(o=>o.isPointLight),...G.fx.li.map(e=>e.l)],na=[0,LOW?0:2,LOW?2:6][Q],nf=[0,1,2][Q];let a=0,f=0;for(const l of L){const fx=l.parent!==G.A.g;l.visible=fx?f++<nf:a++<na}G.A.g.children.forEach(o=>{if(o.isHemisphereLight){o.i0=o.i0||o.intensity;o.intensity=o.i0}if(o.isDirectionalLight){const m=[1024,1024,2048][Q],h=o.shadow;if(h.mapSize.x!==m){h.mapSize.set(m,m);if(h.map){h.map.dispose();h.map=null}}}});G.sc.traverse(o=>{if(o.material)o.material.needsUpdate=true})}
 const cam=new TH.PerspectiveCamera(62,1,.14,420);
 const G={on:false,phase:'',t:0,prj:[],dec:[],task:[],nums:[],shake:0,score:[0,0],all:[],zn:[],help:[],tm:0,get foe(){return this.me.foe}};
 // takım yardımcıları
@@ -128,7 +127,7 @@ function popDec(d){if(d.t<=0)return;d.t=0;const c=V(d.pos.x,d.pos.y+1.2,d.pos.z)
 /* Canlandırıcı kutular */
 function pickSpot(n){const sc=G.A.big?2.1:1;for(let k=0;k<20;k++){const a=(n*2.4+k*.7)%TAU,r=(6+((n*3+k)%4)*3)*sc*(G.A.big&&k%2?.4:1),x=Math.cos(a)*r,z=Math.sin(a)*r;if(!hitCol(G.A,x,.3,z,1)&&!G.A.lava.some(l=>Math.hypot(x-l.x,z-l.z)<l.r+1))return V(x,0,z)}return V(0,3,0)}
 function tickPick(){const el=G.T-G.timer,n=Math.floor(el/(G.N>2?9:13));if(n>0&&n!==G.pn){G.pn=n;if(G.pk)G.sc.remove(G.pk.o);const hp=n%2===1,o=grp(G.sc),p=pickSpot(n+G.round*3+G.ar),c=hp?0x5aff8a:0xffd040;put(o,rbox(.7,.7,.7,.12),mat(hp?0x1e9e4a:0xc98a12,{emissive:c,emissiveIntensity:.25}),0,.9,0);if(hp){put(o,rbox(.74,.18,.4,.02),glow(0xffffff),0,.9,0);put(o,rbox(.74,.4,.18,.02),glow(0xffffff),0,.9,0);put(o,rbox(.18,.4,.74,.02),glow(0xffffff),0,.9,0);put(o,rbox(.4,.18,.74,.02),glow(0xffffff),0,.9,0)}else put(o,G3('oc',()=>new TH.OctahedronGeometry(.62)),glow(0xfff0a0),0,.9,0,0,0,0,false).scale.setScalar(.8);
-   halo(o,c,2.6,0,.9,0,.6);put(o,cyl(.5,.5,9,16,true),addm(c,.13),0,4.5,0,0,0,0,false);o.position.copy(p);G.pk={o,p,n,hp}}
+   halo(o,c,2.6,0,.9,0,.6);put(o,cyl(.42,.55,7,24,true),new TH.MeshBasicMaterial({color:c,transparent:true,opacity:.34,blending:2,depthWrite:false,side:2,fog:false,map:G3('hzm',()=>tex(4,64,(x,W,H)=>{const q=x.createLinearGradient(0,0,0,H);q.addColorStop(0,'#000');q.addColorStop(.5,'#2a2a2a');q.addColorStop(1,'#fff');x.fillStyle=q;x.fillRect(0,0,W,H)}))}),0,3.5,0,0,0,0,false);o.position.copy(p);G.pk={o,p,n,hp}}
  if(G.pk){G.pk.o.rotation.y=G.t*1.6;for(const f of G.all)if(f.auth&&!f.dead&&G.pk&&f.pos.distanceTo(G.pk.p)<1.7)f.emit({t:'p',i:G.pk.n})}}
 function takePick(f,n){const k=G.pk;if(!k||k.n!==n)return;G.pk=null;G.sc.remove(k.o);sfx('pick');G.fx.ring(k.p,k.hp?0x5aff8a:0xffd040,3);if(k.hp){if(f.auth)f.hp=Math.min(f.max,f.hp+40)}else f.ult=Math.min(100,f.ult+35)}
 
