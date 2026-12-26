@@ -1,4 +1,9 @@
-let tch=matchMedia('(pointer:coarse)').matches;const LOW=tch;
+let tch=matchMedia('(pointer:coarse)').matches;const LOW=tch;let IW=innerWidth,IH=innerHeight;const vpS=()=>{IW=innerWidth;IH=innerHeight};addEventListener('resize',vpS);
+// yalnız değişince yaz: boşuna stil hesabı ve boyama olmasın
+const sty=(e,k,v)=>{const c=e._s||(e._s={});if(c[k]===v)return;c[k]=v;k[0]==='-'?e.style.setProperty(k,v):e.style[k]=v};
+// Zayıf ekran kartı ya da telefon: aynı görünüm, çok daha az hesap (ECO)
+const GPU=(()=>{try{const g=document.createElement('canvas').getContext('webgl'),e=g.getExtension('WEBGL_debug_renderer_info'),s=String(g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER));const l=g.getExtension('WEBGL_lose_context');l&&l.loseContext();return s}catch(e){return''}})();
+const ECO=window.ECOX!==undefined?window.ECOX:LOW||/Intel|UHD|Iris|SwiftShader|llvmpipe|Basic Render|Vega \d|Radeon\(TM\) Graphics|Radeon Graphics|GT ?\d{3}M?\b|MX\d/i.test(GPU)||(()=>{try{return localStorage.getItem('deli_eco')==='1'}catch(e){return false}})();
 /* ===== 3D YARDIMCILAR ===== */
 const TH=THREE,cache={};
 const mat=(c,o={})=>new TH.MeshStandardMaterial({color:c,roughness:.65,metalness:.05,...o});
@@ -14,7 +19,7 @@ const sph=(r,n=18,m=12)=>G3(`s${r},${n},${m}`,()=>new TH.SphereGeometry(r,n,m));
 const tor=(r,t,a=8,b=24,c=TAU)=>G3(`t${r},${t},${a},${b},${c}`,()=>new TH.TorusGeometry(r,t,a,b,c));
 function put(p,g,m,x=0,y=0,z=0,rx=0,ry=0,rz=0,sh=true){const o=new TH.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=sh;p.add(o);return o}
 const grp=(p,x=0,y=0,z=0)=>{const g=new TH.Group();g.position.set(x,y,z);p&&p.add(g);return g};
-function tex(w,h,f,rx,ry){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new TH.CanvasTexture(c);t.encoding=TH.sRGBEncoding;t.anisotropy=4;if(rx){t.wrapS=t.wrapT=TH.RepeatWrapping;t.repeat.set(rx,ry||rx)}return t}
+function tex(w,h,f,rx,ry){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new TH.CanvasTexture(c);t.encoding=TH.sRGBEncoding;t.anisotropy=ECO?2:4;if(rx){t.wrapS=t.wrapT=TH.RepeatWrapping;t.repeat.set(rx,ry||rx)}return t}
 let _scr;const scratch=()=>_scr||(_scr=tex(256,256,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);for(let i=0;i<260;i++){c.strokeStyle=`rgba(${rnd()<.5?'0,0,0':'120,110,100'},${rnd(.05,.28)})`;c.lineWidth=rnd(.5,2);const x=rnd(w),y=rnd(h),a=rnd(TAU),l=rnd(6,40);c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke()}for(let i=0;i<30;i++){c.fillStyle=`rgba(40,30,25,${rnd(.05,.2)})`;c.beginPath();c.arc(rnd(w),rnd(h),rnd(3,16),0,TAU);c.fill()}},1));
 // kenar ışığı: karakterleri arka plandan ayırır
 const rimmed=(m,c,k)=>{m.onBeforeCompile=q=>{q.uniforms.rimC={value:new TH.Color(c)};q.uniforms.rimK={value:k};q.fragmentShader='uniform vec3 rimC;uniform float rimK;\n'+q.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n{float rf=1.-clamp(dot(normalize(normal),normalize(vViewPosition)),0.,1.);totalEmissiveRadiance+=rimC*rf*rf*rf*rimK;}')};m.customProgramCacheKey=()=>'rim';return m};
